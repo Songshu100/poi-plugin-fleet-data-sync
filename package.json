@@ -1,0 +1,45 @@
+{
+  "name": "poi-plugin-fleet-data-sync",
+  "version": "0.1.0-beta.6",
+  "description": "Local-first read-only fleet data export for poi / 舰队数据同步助手",
+  "main": "index.js",
+  "type": "commonjs",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "poi-plugin",
+    "kancolle",
+    "fleet",
+    "offline",
+    "export"
+  ],
+  "poiPlugin": {
+    "title": "Fleet Data Sync",
+    "description": "Read-only local fleet snapshots",
+    "icon": "fa/floppy-o",
+    "i18nDir": "i18n"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check index.js && node --test"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "docs",
+    "schemas",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "i18n",
+    "SECURITY.md"
+  ],
+  "author": {
+    "name": "Songshu100",
+    "url": "https://github.com/Songshu100",
+    "link": "https://github.com/Songshu100"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "format": "poi-fleet-data-sync",
+  "schema_version": "1.0.0",
+  "plugin_version": "0.1.0-alpha.1",
+  "snapshot_id": "20261219T171553289Z-0f34bda8",
+  "profile_id": "p-ed87d5194a8aa02f404a3aae",
+  "created_at": "2026-12-19T17:15:53.293Z",
+  "fingerprint": "853232874ec5679b63701ab71d34b6542e12663edd9f3a613009e77a343547cb",
+  "master_sha256": "b6c9e4754483ed7913bd60a2bd17c8585595d010f0f827aaab1dae12556b8c9b",
+  "files": {
+    "ships.json": {
+      "sha256": "9aa470cc4e6ec11186620579477f0dbd144517a012d4c210e474f681ad784547",
+      "bytes": 1120
+    },
+    "equipment.json": {
+      "sha256": "e01a29e400ec4ce0c93fab788993904556cc5cd155462789242645680b1dd614",
+      "bytes": 143
+    },
+    "fleets.json": {
+      "sha256": "c9d53feb810a2b17378da9c831e5c1c8e35b9b23f5e0489935a175fc350ff16b",
+      "bytes": 112
+    },
+    "resources.json": {
+      "sha256": "51a9bbbb210f26d15278df45d5e72dbdb0af0b4cbaee2c83b9fd100cbf83035c",
+      "bytes": 293
+    },
+    "quests.json": {
+      "sha256": "75a5207554b0e96273eefac60ce062124743a7cf859e9fa0cfe842dfb61c61be",
+      "bytes": 321
+    },
+    "status.json": {
+      "sha256": "52b089af016589ed52b623734fb6fe43ccbe7a7389f9290bf34d4eb7c5908330",
+      "bytes": 1295
+    }
+  },
+  "datasets": {
+    "ships": [
+      {
+        "instance_id": 100,
+        "master_id": 5,
+        "level": 50,
+        "exp": null,
+        "hp": 30,
+        "max_hp": 40,
+        "fuel": null,
+        "ammo": null,
+        "morale": null,
+        "locked": null,
+        "extra_slot": -1,
+        "equipment_ids": [
+          271,
+          null,
+          null
+        ],
+        "aircraft_counts": null,
+        "stats": {
+          "firepower": null,
+          "torpedo": null,
+          "anti_air": null,
+          "armor": null,
+          "asw": null,
+          "evasion": null,
+          "los": null,
+          "luck": null
+        },
+        "modernization": null,
+        "sally_area": null,
+        "speed": null
+      },
+      {
+        "instance_id": 101,
+        "master_id": 5,
+        "level": 12,
+        "exp": null,
+        "hp": null,
+        "max_hp": null,
+        "fuel": null,
+        "ammo": null,
+        "morale": null,
+        "locked": null,
+        "extra_slot": null,
+        "equipment_ids": null,
+        "aircraft_counts": null,
+        "stats": {
+          "firepower": null,
+          "torpedo": null,
+          "anti_air": null,
+          "armor": null,
+          "asw": null,
+          "evasion": null,
+          "los": null,
+          "luck": null
+        },
+        "modernization": null,
+        "sally_area": null,
+        "speed": null
+      }
+    ],
+    "equipment": [
+      {
+        "instance_id": 271,
+        "master_id": 10,
+        "stars": 6,
+        "proficiency": null,
+        "locked": null,
+        "owner_ship_id": 100
+      }
+    ],
+    "fleets": [
+      {
+        "fleet_id": 1,
+        "ship_ids": [
+          100,
+          101,
+          null
+        ],
+        "expedition": null
+      }
+    ],
+    "resources": {
+      "materials": {
+        "fuel": 10000,
+        "ammo": 20000,
+        "steel": 20000,
+        "bauxite": 5000,
+        "fast_build": 15,
+        "fast_repair": 300,
+        "development": 100,
+        "improvement": 33
+      },
+      "unknown_materials": [],
+      "useitems": [
+        {
+          "item_id": 7,
+          "count": 2
+        }
+      ]
+    },
+    "quests": {
+      "items": [
+        {
+          "quest_id": 5,
+          "title": "Synthetic quest",
+          "detail": null,
+          "category": null,
+          "type": null,
+          "state": 2,
+          "progress_flag": null,
+          "rewards": null
+        }
+      ],
+      "page_count": 2,
+      "reported_count": 2,
+      "pages_observed": [
+        1
+      ],
+      "filter": "unknown"
+    },
+    "status": {
+      "datasets": {
+        "ships": {
+          "coverage": "complete",
+          "observed_at": "2026-12-19T17:15:53.286Z",
+          "source": "poi-redux/live-response"
+        },
+        "equipment": {
+          "coverage": "complete",
+          "observed_at": "2026-12-19T17:15:53.287Z",
+          "source": "poi-redux/live-response"
+        },
+        "fleets": {
+          "coverage": "complete",
+          "observed_at": "2026-12-19T17:15:53.287Z",
+          "source": "poi-redux/live-response"
+        },
+        "materials": {
+          "coverage": "complete",
+          "observed_at": "2026-12-19T17:15:53.287Z",
+          "source": "poi-redux/live-response"
+        },
+        "useitems": {
+          "coverage": "complete",
+          "observed_at": "2026-12-19T17:15:53.287Z",
+          "source": "poi-redux/live-response"
+        },
+        "quests": {
+          "coverage": "partial",
+          "observed_at": "2026-12-19T17:15:53.275Z",
+          "source": "observed_game_response",
+          "reason": "quest_filter_and_pagination_not_exhaustive"
+        },
+        "master": {
+          "coverage": "partial",
+          "source": "poi-master-cache",
+          "observed_at": null,
+          "reason": "allowlisted_reference_fields_only"
+        }
+      },
+      "counts": {
+        "ships": 2,
+        "equipment": 1,
+        "fleets": 1,
+        "quests": 1,
+        "useitems": 1
+      },
+      "poi_version": "synthetic",
+      "plugin_version": "0.1.0-alpha.1"
+    }
+  },
+  "master": {
+    "ships": [
+      {
+        "master_id": 5,
+        "name": "Synthetic ship",
+        "reading": null,
+        "ship_type": null,
+        "remodel_level": 30,
+        "remodel_to": 6,
+        "remodel_fuel": null,
+        "remodel_ammo": null,
+        "slots": null,
+        "slot_sizes": null,
+        "speed": null
+      }
+    ],
+    "equipment": [
+      {
+        "master_id": 10,
+        "name": "Synthetic equipment",
+        "type": null,
+        "firepower": null,
+        "torpedo": null,
+        "anti_air": null,
+        "asw": null,
+        "armor": null,
+        "los": null,
+        "accuracy": null
+      }
+    ],
+    "useitems": [
+      {
+        "master_id": 7,
+        "name": "Synthetic item",
+        "type": null
+      }
+    ]
+  }
+}

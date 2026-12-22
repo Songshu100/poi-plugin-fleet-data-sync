@@ -1,0 +1,1581 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Poi Fleet Data Sync combined export",
+  "description": "Schema 1.0.0 (legacy) or 1.1.0 (quest history). All fields are allowlisted. Data may be incomplete.",
+  "$defs": {
+    "ship": {
+      "type": "object",
+      "properties": {
+        "instance_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "master_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "level": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "hp": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "max_hp": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fuel": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "ammo": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "morale": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "locked": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "extra_slot": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "sally_area": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "exp": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "equipment_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        },
+        "aircraft_counts": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "firepower": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "torpedo": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "anti_air": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "armor": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "asw": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "evasion": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "los": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "luck": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "required": [
+            "firepower",
+            "torpedo",
+            "anti_air",
+            "armor",
+            "asw",
+            "evasion",
+            "los",
+            "luck"
+          ],
+          "additionalProperties": false
+        },
+        "modernization": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "instance_id",
+        "master_id",
+        "level",
+        "hp",
+        "max_hp",
+        "fuel",
+        "ammo",
+        "morale",
+        "locked",
+        "extra_slot",
+        "sally_area",
+        "speed",
+        "exp",
+        "equipment_ids",
+        "aircraft_counts",
+        "stats",
+        "modernization"
+      ],
+      "additionalProperties": false
+    },
+    "equipment": {
+      "type": "object",
+      "properties": {
+        "instance_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "master_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "stars": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "proficiency": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "locked": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "owner_ship_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "instance_id",
+        "master_id",
+        "stars",
+        "proficiency",
+        "locked",
+        "owner_ship_id"
+      ],
+      "additionalProperties": false
+    },
+    "fleet": {
+      "type": "object",
+      "properties": {
+        "fleet_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ship_ids": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          }
+        },
+        "expedition": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "fleet_id",
+        "ship_ids",
+        "expedition"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "item_id",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "materials": {
+          "type": "object",
+          "properties": {
+            "fuel": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "ammo": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "steel": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "bauxite": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "fast_build": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "fast_repair": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "development": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "improvement": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "fuel",
+            "ammo",
+            "steel",
+            "bauxite",
+            "fast_build",
+            "fast_repair",
+            "development",
+            "improvement"
+          ],
+          "additionalProperties": false
+        },
+        "unknown_materials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "count": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "count"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "useitems": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      },
+      "required": [
+        "materials",
+        "unknown_materials",
+        "useitems"
+      ],
+      "additionalProperties": false
+    },
+    "quest": {
+      "type": "object",
+      "properties": {
+        "quest_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "category": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "state": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "progress_flag": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rewards": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "quest_id",
+        "title",
+        "detail",
+        "category",
+        "type",
+        "state",
+        "progress_flag",
+        "rewards"
+      ],
+      "additionalProperties": false
+    },
+    "quests": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/quest"
+              }
+            },
+            "page_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "reported_count": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "pages_observed": {
+              "type": "array",
+              "items": {
+                "type": "integer"
+              }
+            },
+            "filter": {
+              "const": "unknown"
+            }
+          },
+          "required": [
+            "items",
+            "page_count",
+            "reported_count",
+            "pages_observed",
+            "filter"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "masterShip": {
+      "type": "object",
+      "properties": {
+        "master_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reading": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ship_type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remodel_level": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remodel_to": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remodel_fuel": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "remodel_ammo": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "slots": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "speed": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "slot_sizes": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      },
+      "required": [
+        "master_id",
+        "name",
+        "reading",
+        "ship_type",
+        "remodel_level",
+        "remodel_to",
+        "remodel_fuel",
+        "remodel_ammo",
+        "slots",
+        "speed",
+        "slot_sizes"
+      ],
+      "additionalProperties": false
+    },
+    "masterEquipment": {
+      "type": "object",
+      "properties": {
+        "master_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "firepower": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "torpedo": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "anti_air": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "asw": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "armor": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "los": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "accuracy": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "master_id",
+        "name",
+        "type",
+        "firepower",
+        "torpedo",
+        "anti_air",
+        "asw",
+        "armor",
+        "los",
+        "accuracy"
+      ],
+      "additionalProperties": false
+    },
+    "masterItem": {
+      "type": "object",
+      "properties": {
+        "master_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "master_id",
+        "name",
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    "master": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ships": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/masterShip"
+              }
+            },
+            "equipment": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/masterEquipment"
+              }
+            },
+            "useitems": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/masterItem"
+              }
+            }
+          },
+          "required": [
+            "ships",
+            "equipment",
+            "useitems"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "coverage": {
+      "type": "object",
+      "properties": {
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "unknown",
+            "stale"
+          ]
+        },
+        "observed_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "coverage",
+        "observed_at",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "status": {
+      "type": "object",
+      "properties": {
+        "datasets": {
+          "type": "object",
+          "properties": {
+            "ships": {
+              "$ref": "#/$defs/coverage"
+            },
+            "equipment": {
+              "$ref": "#/$defs/coverage"
+            },
+            "fleets": {
+              "$ref": "#/$defs/coverage"
+            },
+            "materials": {
+              "$ref": "#/$defs/coverage"
+            },
+            "useitems": {
+              "$ref": "#/$defs/coverage"
+            },
+            "quests": {
+              "$ref": "#/$defs/coverage"
+            },
+            "master": {
+              "$ref": "#/$defs/coverage"
+            },
+            "quest_history": {
+              "$ref": "#/$defs/coverage"
+            }
+          },
+          "required": [
+            "ships",
+            "equipment",
+            "fleets",
+            "materials",
+            "useitems",
+            "quests",
+            "master"
+          ],
+          "additionalProperties": false
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "ships": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "equipment": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "fleets": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quests": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "useitems": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "quest_history": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "ships",
+            "equipment",
+            "fleets",
+            "quests",
+            "useitems"
+          ],
+          "additionalProperties": false
+        },
+        "poi_version": {
+          "type": "string"
+        },
+        "plugin_version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "datasets",
+        "counts",
+        "poi_version",
+        "plugin_version"
+      ],
+      "additionalProperties": false
+    },
+    "datasets": {
+      "type": "object",
+      "properties": {
+        "ships": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/ship"
+          }
+        },
+        "equipment": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/equipment"
+          }
+        },
+        "fleets": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/fleet"
+          }
+        },
+        "resources": {
+          "$ref": "#/$defs/resources"
+        },
+        "quests": {
+          "$ref": "#/$defs/quests"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "quest_history": {
+          "$ref": "#/$defs/questHistory"
+        }
+      },
+      "required": [
+        "ships",
+        "equipment",
+        "fleets",
+        "resources",
+        "quests",
+        "status"
+      ],
+      "additionalProperties": false
+    },
+    "digest": {
+      "type": "object",
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^p-[a-f0-9]{24}$"
+    },
+    "snapshotId": {
+      "type": "string",
+      "pattern": "^(?:\\d{8}T\\d{9}Z|\\d{4}-\\d{2}-\\d{2}_\\d{2}-\\d{2}-\\d{2}\\.\\d{3})-[a-f0-9]{8}$"
+    },
+    "manifest": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "poi-fleet-data-sync"
+        },
+        "schema_version": {
+          "enum": [
+            "1.0.0",
+            "1.1.0"
+          ]
+        },
+        "plugin_version": {
+          "type": "string"
+        },
+        "snapshot_id": {
+          "$ref": "#/$defs/snapshotId"
+        },
+        "profile_id": {
+          "$ref": "#/$defs/profile"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "master_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "files": {
+          "type": "object",
+          "properties": {
+            "ships.json": {
+              "$ref": "#/$defs/digest"
+            },
+            "equipment.json": {
+              "$ref": "#/$defs/digest"
+            },
+            "fleets.json": {
+              "$ref": "#/$defs/digest"
+            },
+            "resources.json": {
+              "$ref": "#/$defs/digest"
+            },
+            "quests.json": {
+              "$ref": "#/$defs/digest"
+            },
+            "status.json": {
+              "$ref": "#/$defs/digest"
+            },
+            "quest_history.json": {
+              "$ref": "#/$defs/digest"
+            }
+          },
+          "required": [
+            "ships.json",
+            "equipment.json",
+            "fleets.json",
+            "resources.json",
+            "quests.json",
+            "status.json"
+          ],
+          "additionalProperties": false
+        },
+        "created_at_local": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "format",
+        "schema_version",
+        "plugin_version",
+        "snapshot_id",
+        "profile_id",
+        "created_at",
+        "fingerprint",
+        "master_sha256",
+        "files"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "1.1.0"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "files": {
+                "required": [
+                  "quest_history.json"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "files": {
+                "not": {
+                  "required": [
+                    "quest_history.json"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "questBonus": {
+      "type": "object",
+      "properties": {
+        "api_type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "material_or_consumable",
+            "unlock",
+            "furniture_box",
+            "ship",
+            "equipment",
+            "useitem",
+            "furniture",
+            "conversion",
+            "consumption",
+            "ranking_points",
+            "unknown"
+          ]
+        },
+        "master_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "stars": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 10
+        },
+        "api_item_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "required": [
+        "api_type",
+        "kind",
+        "master_id",
+        "count",
+        "stars",
+        "api_item_id"
+      ],
+      "additionalProperties": false
+    },
+    "questClaim": {
+      "type": "object",
+      "properties": {
+        "quest_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "claimed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source": {
+          "const": "observed_claim"
+        },
+        "status": {
+          "const": "claimed"
+        },
+        "quest_type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "label_type": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "period_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "selection_indices": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "materials": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "bonuses": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/questBonus"
+          }
+        },
+        "reward_coverage": {
+          "enum": [
+            "observed",
+            "partial"
+          ]
+        },
+        "record_id": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "required": [
+        "quest_id",
+        "claimed_at",
+        "source",
+        "status",
+        "quest_type",
+        "label_type",
+        "period_key",
+        "selection_indices",
+        "materials",
+        "bonuses",
+        "reward_coverage",
+        "record_id"
+      ],
+      "additionalProperties": false
+    },
+    "questEvidence": {
+      "type": "object",
+      "properties": {
+        "quest_id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "observed_state": {
+          "enum": [
+            1,
+            2,
+            3,
+            null
+          ]
+        },
+        "source": {
+          "enum": [
+            "quest_info_2",
+            "user_confirmed"
+          ]
+        },
+        "imported_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "quest_id",
+        "observed_state",
+        "source",
+        "imported_at"
+      ],
+      "additionalProperties": false
+    },
+    "questHistory": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "fleet-quest-history-1"
+        },
+        "profile_id": {
+          "$ref": "#/$defs/profile"
+        },
+        "tracking_started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/questClaim"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/questEvidence"
+          }
+        },
+        "expired_periodic_claims": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "format",
+        "profile_id",
+        "tracking_started_at",
+        "claims",
+        "evidence",
+        "expired_periodic_claims"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "poi-fleet-data-sync"
+    },
+    "schema_version": {
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "plugin_version": {
+      "type": "string"
+    },
+    "snapshot_id": {
+      "$ref": "#/$defs/snapshotId"
+    },
+    "profile_id": {
+      "$ref": "#/$defs/profile"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "master_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "files": {
+      "type": "object",
+      "properties": {
+        "ships.json": {
+          "$ref": "#/$defs/digest"
+        },
+        "equipment.json": {
+          "$ref": "#/$defs/digest"
+        },
+        "fleets.json": {
+          "$ref": "#/$defs/digest"
+        },
+        "resources.json": {
+          "$ref": "#/$defs/digest"
+        },
+        "quests.json": {
+          "$ref": "#/$defs/digest"
+        },
+        "status.json": {
+          "$ref": "#/$defs/digest"
+        },
+        "quest_history.json": {
+          "$ref": "#/$defs/digest"
+        }
+      },
+      "required": [
+        "ships.json",
+        "equipment.json",
+        "fleets.json",
+        "resources.json",
+        "quests.json",
+        "status.json"
+      ],
+      "additionalProperties": false
+    },
+    "datasets": {
+      "$ref": "#/$defs/datasets"
+    },
+    "master": {
+      "$ref": "#/$defs/master"
+    },
+    "created_at_local": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "format",
+    "schema_version",
+    "plugin_version",
+    "snapshot_id",
+    "profile_id",
+    "created_at",
+    "fingerprint",
+    "master_sha256",
+    "files",
+    "datasets",
+    "master"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1.0"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "required": [
+              "quest_history.json"
+            ]
+          },
+          "datasets": {
+            "required": [
+              "quest_history"
+            ],
+            "properties": {
+              "status": {
+                "properties": {
+                  "counts": {
+                    "required": [
+                      "quest_history"
+                    ]
+                  },
+                  "datasets": {
+                    "required": [
+                      "quest_history"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "files": {
+            "not": {
+              "required": [
+                "quest_history.json"
+              ]
+            }
+          },
+          "datasets": {
+            "not": {
+              "required": [
+                "quest_history"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

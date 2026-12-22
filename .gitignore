@@ -1,0 +1,12 @@
+node_modules/
+*.tgz
+*.zip
+data/
+export/
+exports/
+outbox/
+config/
+logs/
+quarantine/
+*.tmp-*
+.DS_Store
